@@ -105,6 +105,15 @@ const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 borders: { top: NONE, bottom: NONE, left: NONE, right: NONE,
            insideHorizontal: NONE, insideVertical: NONE }
 
+// автопереносы: без них в узких колонках при выравнивании по ширине большие пробелы
+new Document({ hyphenation: { autoHyphenation: true }, /* numbering, sections */ })
+
+// строка таблицы не разрывается между страницами
+new TableRow({ cantSplit: true, children: cells })
+
+// язык текста для проверки орфографии: 'kk-KZ', 'ru-RU' или 'en-US'
+new TextRun({ text, language: { value: 'kk-KZ' } })
+
 // многоуровневая нумерация договоров
 const text = ['%1.', '%1.%2.', '%1.%2.%3.', '%1.%2.%3.%4.'];
 const levels = (suffix) => text.map((t, level) => ({
@@ -146,6 +155,8 @@ headers: {
 
 Частые ошибки:
 
+- Язык задаётся каждому TextRun по языку колонки или языковой версии, во внутренних документах тоже
+- Строку с очень длинным пунктом (выше страницы) разрывать разрешено: `cantSplit` для неё не ставить
 - Ячейкам нужны и `columnWidths` на таблице, и `width` на каждой ячейке, оба в DXA, сумма равна ширине таблицы
 - Абзац с номером в отдельной колонке должен содержать пустой TextRun, иначе номер может не отрисоваться
 - Счётчики у разных `reference` независимые, в одном документе использовать только один для пунктов
